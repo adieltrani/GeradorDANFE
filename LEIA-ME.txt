@@ -1,0 +1,121 @@
+==============================================================
+                   GERADOR DE DANFE - v1.0
+==============================================================
+
+Gera o DANFE / DANFSe em PDF a partir de XML, em lote
+(testado com 1.000 notas de uma vez).
+
+Documentos suportados:
+  * NF-e (modelo 55)  - DANFE retrato A4 (MOC Anexo II)
+  * NFC-e (modelo 65) - DANFE NFC-e bobina 80mm ou A4
+  * NFS-e Padrao Nacional - DANFSe v1.0
+  * Eventos (cancelamento, carta de correcao, manifestacao,
+    cancelamento de NFS-e) - comprovante de evento
+
+
+==============================================================
+                       1. INSTALACAO
+==============================================================
+
+1.1. Instale o Python 3.10 ou superior (python.org).
+     Marque "Add python.exe to PATH" na instalacao.
+1.2. De dois cliques em instalar.bat (so na primeira vez).
+1.3. Para abrir o sistema: dois cliques em executar.bat.
+
+Opcional: gerar_exe.bat cria um GeradorDANFE.exe na pasta
+dist\GeradorDANFE (nao precisa de Python no PC de destino).
+
+
+==============================================================
+                      2. COMO USAR
+==============================================================
+
+2.1. Carregar XMLs (pode combinar as formas):
+     - "Procurar" no Local dos XMLs: ao escolher a pasta a
+       lista e montada sozinha (substitui a lista atual).
+       "Recarregar" le a mesma pasta de novo. Le .xml e .zip,
+       com ou sem subpastas.
+     - "+ Arquivos" (Ctrl+O)
+     - Ctrl+V: copie arquivos/pastas no Explorer (Ctrl+C) e
+       cole na janela; ou cole o CONTEUDO de um ou varios XMLs
+       (o Ctrl+V SOMA a lista atual)
+     - Arrastar e soltar arquivos/pastas na janela
+
+2.2. Informe a pasta em "Salvar PDFs em".
+
+2.3. Escolha a exportacao:
+     - Consolidado: um unico PDF com todas as notas
+     - Separado: um PDF por nota (escolha o padrao do nome)
+
+2.4. Clique em "Gerar PDFs" (Ctrl+G).
+
+2.5. "Gerar Excel": exporta as NF-e/NFC-e selecionadas na
+     lista (uma linha por item, layout do relatorio FSist).
+     Sem selecao, pergunta se exporta todas da lista.
+
+
+==============================================================
+                     3. FUNCOES EXTRAS
+==============================================================
+
+3.1. Cancelamento automatico: se o lote tiver o XML do evento
+     de cancelamento, a nota sai com marca d'agua CANCELADA.
+3.2. Homologacao sai com marca d'agua SEM VALOR FISCAL.
+3.3. XML duplicado (mesma chave) e ignorado.
+3.4. Ordenacao: data, numero, emitente, tipo, valor ou a
+     ordem da lista (clique no titulo da coluna para ordenar).
+3.5. Filtro rapido por numero, emitente, CNPJ, valor, chave.
+3.6. Visualizar: duplo clique na nota abre o PDF dela.
+3.7. Relatorio CSV do lote (abre no Excel), com situacao,
+     valores e eventuais erros.
+3.8. Subpasta por emitente no modo separado.
+3.9. Detalhes por item: lote/validade, EAN, pedido,
+     PIS/COFINS, IBS/CBS (reforma tributaria), ICMS ST, DIFAL.
+3.10. Logotipo: coloque <CNPJ>.png ou .jpg numa pasta e
+      informe em "Logotipos" (ex.: 20318219000140.png).
+3.11. Somente selecionados: gera so as notas marcadas.
+3.12. Erros ficam registrados em erros.log.
+3.13. Totalizador por aliquota de ICMS (NF-e e NFC-e):
+      - No cabecalho da nota (antes dos produtos) ou
+      - Pagina no fim da nota
+      Total = produtos + frete + seguro + outras despesas
+              - desconto + IPI + ICMS ST, por aliquota.
+      A linha TOTAL deve bater com o valor da nota.
+3.14. Cores pastel por aliquota de ICMS nas linhas dos
+      produtos do DANFE (mesma cor usada no totalizador).
+
+
+==============================================================
+                   4. LINHA DE COMANDO
+==============================================================
+
+Util para agendar no Windows (Agendador de Tarefas):
+
+  python cli.py -e "C:\XML" -s "C:\PDF"
+  python cli.py -e "C:\XML" -s "C:\PDF" -m separado -n chave
+  python cli.py -e notas.zip -s "C:\PDF" --relatorio
+
+  Opcoes: -m consolidado|separado
+          -o carga|data|numero|emitente|tipo|valor
+          -n tipo|chave|original|emitente
+          --sem-eventos --simples --nfce-a4 --logos PASTA
+          --subpasta-emitente --sem-subpastas
+          --totalizador nao|cabecalho|final  --cores
+          --excel ARQUIVO.xlsx
+
+
+==============================================================
+                       5. ESTRUTURA
+==============================================================
+
+  app.py              interface (CustomTkinter)
+  cli.py              linha de comando
+  danfe\parser.py     leitura e identificacao dos XMLs
+  danfe\render_nfe.py     DANFE NF-e
+  danfe\render_nfce.py    DANFE NFC-e
+  danfe\render_nfse.py    DANFSe (NFS-e Nacional)
+  danfe\render_evento.py  comprovante de eventos
+  danfe\engine.py     processamento em lote (multiprocesso)
+  danfe\fiscal.py     totais por aliquota de ICMS e cores
+  danfe\excel.py      exportacao para Excel
+  config.json         preferencias salvas automaticamente

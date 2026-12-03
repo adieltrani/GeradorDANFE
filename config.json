@@ -1,0 +1,20 @@
+{
+  "tema": "Dark",
+  "pasta_xml": "C:\\Users\\Adiel\\OneDrive\\Documents\\1 - Trabalho\\4 - REMOTO CANAA\\3 - NFSE\\SUPERMERCADO DEUS E FIEL LTDA\\NOTAS FORA DO RELATORIO ENTRADAS\\COMPETENCIA 10-2026",
+  "pasta_pdf": "C:\\Users\\Adiel\\OneDrive\\Documents\\1 - Trabalho\\4 - REMOTO CANAA\\3 - NFSE\\SUPERMERCADO DEUS E FIEL LTDA\\NOTAS FORA DO RELATORIO ENTRADAS\\COMPETENCIA 10-2026\\PDF",
+  "pasta_logos": "",
+  "modo": "Separado",
+  "ordem": "Ordem de carregamento",
+  "nome": "Tipo_Número_Emitente",
+  "subpastas": true,
+  "sub_emit": false,
+  "eventos": false,
+  "detalhar": false,
+  "nfce_a4": false,
+  "relatorio": false,
+  "abrir": true,
+  "duplicados": true,
+  "cores": false,
+  "totalizador": "Não gerar",
+  "geometry": "1920x1009+-1559+-21"
+}
